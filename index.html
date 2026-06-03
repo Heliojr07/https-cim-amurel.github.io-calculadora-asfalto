@@ -127,6 +127,11 @@
           <button type="button" class="btn small outline" onclick="window.print()">◉ VER MEMÓRIA DE CÁLCULO</button>
         </div>
 
+        <div class="quote-number">
+          <span>Número do orçamento</span>
+          <strong id="numeroOrcamento">–</strong>
+        </div>
+
         <table class="result-table">
           <thead>
             <tr><th>Descrição</th><th>Resultado</th><th>Unidade</th></tr>
@@ -135,6 +140,8 @@
             <tr><td>Área</td><td id="area">–</td><td>m²</td></tr>
             <tr><td>Volume</td><td id="volume">–</td><td>m³</td></tr>
             <tr><td>Massa Estimada</td><td id="toneladas">–</td><td>t</td></tr>
+            <tr><td>Custo por metro linear</td><td id="custoMetroLinear">–</td><td>R$/m</td></tr>
+            <tr><td>Custo por quilômetro de via</td><td id="custoKmVia">–</td><td>R$/km</td></tr>
           </tbody>
         </table>
 
@@ -177,6 +184,7 @@
         <h2>1. Informações Iniciais da Obra</h2>
         <table>
           <tbody>
+            <tr><th>Número do orçamento</th><td id="pNumeroOrcamento">-</td></tr>
             <tr><th>Município</th><td id="pMunicipio">-</td></tr>
             <tr><th>Nome da Obra</th><td id="pObra">-</td></tr>
             <tr><th>Local / Rua</th><td id="pLocal">-</td></tr>
@@ -213,7 +221,20 @@
       </section>
 
       <section class="print-section">
-        <h2>4. Demonstrativo Orçamentário Estimativo</h2>
+        <h2>4. Indicadores de Custo</h2>
+        <table>
+          <thead>
+            <tr><th>Indicador</th><th>Memória</th><th>Resultado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Custo por metro linear</td><td id="pMemCustoMetroLinear">Total estimado ÷ extensão</td><td id="pCustoMetroLinear">-</td></tr>
+            <tr><td>Custo por quilômetro de via</td><td id="pMemCustoKmVia">Total estimado ÷ extensão em km</td><td id="pCustoKmVia">-</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="print-section">
+        <h2>5. Demonstrativo Orçamentário Estimativo</h2>
         <table>
           <thead>
             <tr><th>Item</th><th>Unidade</th><th>Quantidade</th><th>Preço Unitário</th><th>Total</th></tr>
@@ -229,7 +250,7 @@
       </section>
 
       <section class="print-section observacao">
-        <h2>5. Observação Técnica</h2>
+        <h2>6. Observação Técnica</h2>
         <p>
           O presente memorial possui caráter estimativo e tem por finalidade orientar a solicitação preliminar de serviço junto ao CIM.
           O valor apresentado não substitui análise técnica, vistoria, projeto executivo, processo administrativo, empenho, transferência,

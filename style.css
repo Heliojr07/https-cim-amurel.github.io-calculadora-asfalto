@@ -255,6 +255,29 @@ input, select {
   white-space: nowrap;
 }
 
+.quote-number {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  margin: 6px 0 18px;
+  background: #eaf4ff;
+  border: 1px solid #b8cbe3;
+  border-left: 5px solid #008a5b;
+  border-radius: 8px;
+}
+
+.quote-number span {
+  font-weight: 700;
+  color: #003b73;
+}
+
+.quote-number strong {
+  font-size: 18px;
+  color: #002d5b;
+}
+
 .result-table {
   width: 100%;
   border-collapse: collapse;

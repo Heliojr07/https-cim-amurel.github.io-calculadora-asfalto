@@ -21,12 +21,28 @@ function hojeBR() {
   return new Date().toLocaleDateString('pt-BR');
 }
 
+function anoAtual() {
+  return new Date().getFullYear();
+}
+
 function setText(id, content) {
-  document.getElementById(id).textContent = content;
+  const element = document.getElementById(id);
+  if (element) element.textContent = content;
+}
+
+function gerarNumeroOrcamento() {
+  const ano = anoAtual();
+  const chave = `cim-asfalto-sequencial-${ano}`;
+  const ultimo = Number(localStorage.getItem(chave)) || 0;
+  const proximo = ultimo + 1;
+  localStorage.setItem(chave, String(proximo));
+  return `CIM-ASF-${ano}-${String(proximo).padStart(5, '0')}`;
 }
 
 document.getElementById('calcForm').addEventListener('submit', function(event) {
   event.preventDefault();
+
+  const numeroOrcamento = gerarNumeroOrcamento();
 
   const municipio = texto('municipio');
   const obra = texto('obra');
@@ -48,15 +64,24 @@ document.getElementById('calcForm').addEventListener('submit', function(event) {
   const valorTransporte = qtdTransporte * precoKmTon;
   const total = valorCbuq + valorTransporte;
 
+  const custoMetroLinear = extensao > 0 ? total / extensao : 0;
+  const extensaoKm = extensao / 1000;
+  const custoKmVia = extensaoKm > 0 ? total / extensaoKm : 0;
+
+  setText('numeroOrcamento', numeroOrcamento);
   setText('area', numero.format(area));
   setText('volume', numero.format(volume));
   setText('toneladas', numero.format(toneladas));
+  setText('custoMetroLinear', moeda.format(custoMetroLinear));
+  setText('custoKmVia', moeda.format(custoKmVia));
+
   setText('calcCbuq', `${numero.format(toneladas)} t × ${moeda.format(precoTon)}`);
   setText('calcTransporte', `${numero.format(toneladas)} t × ${numero.format(distancia)} km × ${moeda.format(precoKmTon)}`);
   setText('valorCbuq', moeda.format(valorCbuq));
   setText('valorTransporte', moeda.format(valorTransporte));
   setText('total', moeda.format(total));
 
+  setText('pNumeroOrcamento', numeroOrcamento);
   setText('pMunicipio', municipio || '-');
   setText('pObra', obra || '-');
   setText('pLocal', local || '-');
@@ -76,6 +101,12 @@ document.getElementById('calcForm').addEventListener('submit', function(event) {
 
   setText('pMemToneladas', `${numero.format(volume)} m³ × ${numero.format(densidade)} t/m³`);
   setText('pToneladas', `${numero.format(toneladas)} t`);
+
+  setText('pMemCustoMetroLinear', `${moeda.format(total)} ÷ ${numero.format(extensao)} m`);
+  setText('pCustoMetroLinear', `${moeda.format(custoMetroLinear)} por metro linear`);
+
+  setText('pMemCustoKmVia', `${moeda.format(total)} ÷ ${numero.format(extensaoKm)} km`);
+  setText('pCustoKmVia', `${moeda.format(custoKmVia)} por quilômetro de via`);
 
   setText('pQtdCbuq', numero.format(toneladas));
   setText('pPrecoTon', moeda.format(precoTon));
